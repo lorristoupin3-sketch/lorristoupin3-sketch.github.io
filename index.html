@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Écran iPad</title>
+<style>
+:root{--bg:#0f1316;--panel:#182026;--line:#26313a;--ink:#f3efe8;--mute:#8c99a3;--acc:#ff6b4a;--sky:#7cc4ff;--ok:#5fd38d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;overflow:hidden}
+.pages{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+.pages::-webkit-scrollbar{display:none}
+.app{flex:none;width:100vw;height:100%;scroll-snap-align:start;display:grid;grid-gap:16px;padding:20px 20px 34px}
+.card{background:var(--panel);border-radius:20px;padding:20px 22px;position:relative;overflow:hidden}
+h2{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:12px}
+.tag{font-size:12px;color:var(--mute)}
+button,input{font:inherit;color:inherit}
+.dots{position:fixed;bottom:12px;left:0;right:0;text-align:center}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin:0 5px}
+.dots i.on{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="pages" id="pages">
+
+<!-- ========== PAGE 1 : AUJOURD'HUI ========== -->
+<div class="app" id="p1" style="grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 1fr">
+
+<style>
+.clock{grid-column:1;display:flex;flex-direction:column;justify-content:center}
+#time{font-size:76px;font-weight:200;line-height:1;letter-spacing:-2px}
+#time span{color:var(--acc)}
+#date{font-size:20px;margin-top:8px}
+#date:first-letter{text-transform:uppercase}
+#week{color:var(--mute);margin-top:4px}
+</style>
+<section class="card clock">
+  <div id="time">--:--</div>
+  <div id="date"></div>
+  <div id="week"></div>
+</section>
+
+<style>
+.wx-top{display:flex;align-items:center}
+.wx-top svg{width:64px;height:64px;margin-right:16px;flex:none}
+#temp{font-size:50px;font-weight:300;line-height:1}
+#desc{font-size:18px}
+#city{background:none;border:0;color:var(--sky);font-size:15px;font-weight:600;padding:4px 0;cursor:pointer}
+.wx-meta{display:flex;flex-wrap:wrap;margin-top:14px;color:var(--mute);font-size:15px}
+.wx-meta div{margin-right:14px}
+.wx-meta b{color:var(--ink);font-weight:500}
+.days{display:flex;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.day{flex:1;text-align:center;font-size:14px;color:var(--mute)}
+.day svg{width:32px;height:32px;display:block;margin:4px auto}
+.day b{color:var(--ink);font-weight:500}
+#cityform{display:none;margin-top:6px}
+#cityform.on{display:flex}
+.field{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;margin-right:8px}
+#cityform button{background:var(--sky);color:var(--bg);border:0;border-radius:12px;padding:0 16px;font-weight:600}
+</style>
+<section class="card">
+  <h2>Météo · <button id="city" type="button">Baillet-en-France</button></h2>
+  <form id="cityform"><input class="field" id="cityin" placeholder="Ville (ex. Dunkerque)" autocomplete="off"><button>OK</button></form>
+  <div class="wx-top"><span id="wxicon"></span><div><div id="temp">--°</div><div id="desc">Chargement…</div></div></div>
+  <div class="wx-meta"><div>Vent <b id="wind">–</b></div><div>Humidité <b id="hum">–</b></div><div>Pluie <b id="rain">–</b></div></div>
+  <div class="days" id="days"></div>
+  <p class="tag" id="wxnote" style="margin-top:8px"></p>
+</section>
+
+<style>
+.music{display:flex;align-items:center}
+.cover{width:76px;height:76px;border-radius:12px;background:linear-gradient(135deg,#1db954,#0f5132);flex:none;margin-right:14px}
+#song{font-size:19px;font-weight:600;line-height:1.2}
+#artist{color:var(--mute)}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:12px}
+.bar i{display:block;height:4px;width:38%;background:var(--ink);border-radius:2px}
+.dev{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.dev div{display:flex;align-items:center;justify-content:space-between;padding:7px 0}
+.st{font-size:13px;color:var(--mute)}
+.st:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#55606a;margin-right:7px}
+.st.on{color:var(--ok)}.st.on:before{background:var(--ok)}
+</style>
+<section class="card">
+  <h2>Musique</h2>
+  <div class="music"><div class="cover"></div><div><div id="song">Titre en cours</div><div id="artist">Artiste</div></div></div>
+  <div class="bar"><i></i></div>
+  <div class="dev" id="dev"></div>
+  <p class="tag">Exemple · à brancher sur Spotify et ta maison</p>
+</section>
+
+<style>
+.agenda{grid-column:1 / 4}
+.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-gap:8px;height:calc(100% - 30px)}
+.col{background:var(--bg);border-radius:14px;padding:10px 8px;overflow:hidden}
+.col.today{box-shadow:inset 0 0 0 2px var(--acc)}
+.col h3{font-size:13px;font-weight:600;color:var(--mute)}
+.col h3 b{display:block;font-size:24px;font-weight:300;color:var(--ink)}
+.col.today h3 b{color:var(--acc)}
+.ev{margin-top:7px;border-left:3px solid var(--sky);padding:3px 0 3px 7px;font-size:13px;line-height:1.25}
+.ev small{display:block;color:var(--mute);font-size:12px}
+.ev.w{border-color:var(--acc)}.ev.p{border-color:var(--ok)}
+</style>
+<section class="card agenda">
+  <h2 id="agtitle">Cette semaine</h2>
+  <div class="cols" id="cols"></div>
+</section>
+</div>
+
+<!-- ========== PAGE 2 : À FAIRE ========== -->
+<div class="app" id="p2" style="grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr">
+
+<style>
+.todo ul{list-style:none}
+.todo li{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:18px}
+.todo li:last-child{border-bottom:0}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--mute);background:none;margin-right:14px;flex:none;cursor:pointer}
+.done .chk{background:var(--acc);border-color:var(--acc)}
+.done .txt{color:var(--mute);text-decoration:line-through}
+.txt{flex:1}
+.note{font-size:12px;color:var(--sky);border:1px solid #2c4a62;border-radius:20px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+#addform{display:flex;margin-top:10px}
+#addform button{background:var(--acc);color:#fff;border:0;border-radius:12px;width:46px;font-size:24px}
+</style>
+<section class="card todo" style="grid-row:1 / 3">
+  <h2>À faire</h2>
+  <ul id="list"></ul>
+  <form id="addform"><input class="field" id="addin" placeholder="Ajouter une tâche… (#note pour relier)" autocomplete="off"><button aria-label="Ajouter">+</button></form>
+</section>
+
+<style>
+.cd-big{display:flex;align-items:baseline}
+#cdnum{font-size:92px;font-weight:200;line-height:1;color:var(--acc);margin-right:14px}
+#cdunit{font-size:22px;color:var(--mute)}
+#cdtitle{font-size:24px;margin-top:6px}
+#cddate{color:var(--mute);font-size:15px}
+.next{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+.next div{display:flex;justify-content:space-between;padding:8px 0}
+.next span{color:var(--mute)}
+</style>
+<section class="card">
+  <h2>Compte à rebours</h2>
+  <div class="cd-big"><div id="cdnum">–</div><div id="cdunit">jours</div></div>
+  <div id="cdtitle"></div>
+  <div id="cddate"></div>
+  <div class="next" id="next"></div>
+  <p class="tag" style="margin-top:6px">Exemple · sera tiré de ton calendrier</p>
+</section>
+
+<style>
+.match{display:flex;align-items:center;justify-content:space-between;text-align:center;margin-top:8px}
+.team{width:34%;font-size:15px}
+.team i{display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 6px}
+.score{font-size:46px;font-weight:300}
+.mnote{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+</style>
+<section class="card">
+  <h2>Sport · dernier match</h2>
+  <div class="match">
+    <div class="team"><i style="background:#c8102e"></i>Rennes</div>
+    <div class="score">2 – 1</div>
+    <div class="team"><i style="background:#004170"></i>Paris SG</div>
+  </div>
+  <div class="mnote">Ligue 1 · terminé</div>
+  <div class="mnote" style="color:var(--ink)">Prochain : samedi 21:00</div>
+  <p class="tag" style="margin-top:12px">Exemple · équipe à choisir</p>
+</section>
+
+<style>
+.lb{list-style:none}
+.lb li{display:flex;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lb li:last-child{border-bottom:0}
+.lb span{width:30px;color:var(--mute)}
+.lb em{flex:1;font-style:normal}
+.lb b{font-weight:600;color:var(--acc)}
+</style>
+<section class="card" style="grid-column:2 / 4">
+  <h2>Golf · classement</h2>
+  <div style="font-size:15px;margin-bottom:6px">Tournoi en cours · tour 3</div>
+  <ol class="lb" id="lb"></ol>
+  <p class="tag" style="margin-top:6px">Exemple · noms et scores fictifs</p>
+</section>
+</div>
+
+</div>
+<div class="dots"><i class="on" id="d1"></i><i id="d2"></i></div>
+
+<!-- ========== MODE NUIT ========== -->
+<style>
+#night{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column}
+#night.on{display:flex}
+#ntime{font-size:220px;font-weight:200;color:#5a3a30;letter-spacing:-6px;line-height:1}
+#nhint{color:#2a2f33;font-size:14px;margin-top:20px}
+#moon{position:fixed;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--mute);font-size:20px}
+</style>
+<button id="moon" aria-label="Mode nuit">☾</button>
+<div id="night"><div id="ntime">--:--</div><div id="nhint">Mode nuit · touche l'écran pour réveiller</div></div>
+
+<script>
+(function(){
+var JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function pad(n){return n<10?'0'+n:''+n}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k))}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function $(id){return document.getElementById(id)}
+
+/* ----- Swipe entre pages ----- */
+var pages=$('pages');
+function curPage(){return Math.round(pages.scrollLeft/pages.clientWidth)}
+pages.addEventListener('scroll',function(){var p=curPage();$('d1').className=p===0?'on':'';$('d2').className=p===1?'on':''});
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT')return;
+  if(e.keyCode===39)pages.scrollLeft=pages.clientWidth;
+  if(e.keyCode===37)pages.scrollLeft=0;
+});
+
+/* ----- Horloge ----- */
+function weekNum(d){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate());var day=t.getDay()||7;t.setDate(t.getDate()+4-day);var y=new Date(t.getFullYear(),0,1);return Math.ceil(((t-y)/864e5+1)/7)}
+var wake=0,manual=false;
+function tick(){
+  var d=new Date(),hm=pad(d.getHours())+':'+pad(d.getMinutes());
+  $('time').innerHTML=pad(d.getHours())+'<span>:</span>'+pad(d.getMinutes());
+  $('ntime').textContent=hm;
+  $('date').textContent=JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()];
+  $('week').textContent=d.getFullYear()+' · semaine '+weekNum(d);
+  var h=d.getHours(),nightHours=(h>=22||h<7);
+  var on=manual||(nightHours&&Date.now()>wake);
+  $('night').className=on?'on':'';
+}
+
+/* ----- Mode nuit ----- */
+$('moon').addEventListener('click',function(){manual=true;tick()});
+$('night').addEventListener('click',function(){manual=false;wake=Date.now()+60000;tick()});
+tick();setInterval(tick,5000);
+
+/* ----- Météo ----- */
+var ICONS={
+ sun:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="#ffc94a"/><g stroke="#ffc94a" stroke-width="4" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13.6 13.6l5.6 5.6M44.8 44.8l5.6 5.6M13.6 50.4l5.6-5.6M44.8 19.2l5.6-5.6"/></g></svg>',
+ part:'<svg viewBox="0 0 64 64"><circle cx="24" cy="24" r="10" fill="#ffc94a"/><path d="M20 50h28a10 10 0 0 0 0-20 14 14 0 0 0-26 4 8 8 0 0 0-2 16z" fill="#dfe6ec"/></svg>',
+ cloud:'<svg viewBox="0 0 64 64"><path d="M16 48h32a11 11 0 0 0 0-22 16 16 0 0 0-30 5 9 9 0 0 0-2 17z" fill="#b9c4cc"/></svg>',
+ rain:'<svg viewBox="0 0 64 64"><path d="M16 38h32a10 10 0 0 0 0-20 15 15 0 0 0-28 4 8 8 0 0 0-4 16z" fill="#b9c4cc"/><g stroke="#7cc4ff" stroke-width="4" stroke-linecap="round"><path d="M22 46l-3 8M33 46l-3 8M44 46l-3 8"/></g></svg>',
+ snow:'<svg viewBox="0 0 64 64"><path d="M16 38h32a10 10 0 0 0 0-20 15 15 0 0 0-28 4 8 8 0 0 0-4 16z" fill="#b9c4cc"/><g fill="#fff"><circle cx="22" cy="50" r="3"/><circle cx="33" cy="54" r="3"/><circle cx="44" cy="50" r="3"/></g></svg>',
+ storm:'<svg viewBox="0 0 64 64"><path d="M16 38h32a10 10 0 0 0 0-20 15 15 0 0 0-28 4 8 8 0 0 0-4 16z" fill="#8b97a1"/><path d="M34 40l-8 12h7l-3 10 10-14h-7l3-8z" fill="#ffc94a"/></svg>',
+ fog:'<svg viewBox="0 0 64 64"><g stroke="#b9c4cc" stroke-width="5" stroke-linecap="round"><path d="M12 24h40M8 34h44M14 44h38"/></g></svg>'
+};
+function wmo(c){
+  if(c===0)return['sun','Ensoleillé'];
+  if(c<=2)return['part','Éclaircies'];
+  if(c===3)return['cloud','Couvert'];
+  if(c===45||c===48)return['fog','Brouillard'];
+  if(c>=51&&c<=57)return['rain','Bruine'];
+  if((c>=61&&c<=67)||(c>=80&&c<=82))return['rain','Pluie'];
+  if((c>=71&&c<=77)||c===85||c===86)return['snow','Neige'];
+  if(c>=95)return['storm','Orage'];
+  return['cloud','Nuageux'];
+}
+var place=store('place')||{name:'Baillet-en-France',lat:49.06,lon:2.30};
+function showWx(w,sample){
+  var c=wmo(w.current.weather_code);
+  $('city').textContent=place.name;
+  $('wxicon').innerHTML=ICONS[c[0]];
+  $('temp').textContent=Math.round(w.current.temperature_2m)+'°';
+  $('desc').textContent=c[1]+' · max '+Math.round(w.daily.temperature_2m_max[0])+'° / min '+Math.round(w.daily.temperature_2m_min[0])+'°';
+  $('wind').textContent=Math.round(w.current.wind_speed_10m)+' km/h';
+  $('hum').textContent=w.current.relative_humidity_2m+' %';
+  $('rain').textContent=w.daily.precipitation_probability_max[0]+' %';
+  var h='';
+  for(var i=1;i<4;i++){
+    var d=new Date(w.daily.time[i]+'T12:00:00');
+    h+='<div class="day">'+JOURS[d.getDay()].slice(0,3)+'.'+ICONS[wmo(w.daily.weather_code[i])[0]]+'<b>'+Math.round(w.daily.temperature_2m_max[i])+'°</b> '+Math.round(w.daily.temperature_2m_min[i])+'°</div>';
+  }
+  $('days').innerHTML=h;
+  var n=new Date();
+  $('wxnote').textContent=sample?'Exemple · la vraie météo s\'affichera sur l\'iPad':'Mis à jour à '+pad(n.getHours())+':'+pad(n.getMinutes());
+}
+function sampleWx(){
+  var t=new Date(),days=[];
+  for(var i=0;i<4;i++){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);days.push(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()))}
+  return{current:{temperature_2m:6,weather_code:2,wind_speed_10m:14,relative_humidity_2m:84},daily:{time:days,weather_code:[2,61,3,0],temperature_2m_max:[8,7,6,5],temperature_2m_min:[3,4,2,-1],precipitation_probability_max:[20,80,35,5]}};
+}
+function loadWx(){
+  if(!window.fetch){showWx(sampleWx(),true);return}
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+place.lat+'&longitude='+place.lon+'&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=4';
+  fetch(u).then(function(r){return r.json()}).then(function(w){showWx(w,false)}).catch(function(){showWx(sampleWx(),true)});
+}
+loadWx();setInterval(loadWx,15*60000);
+$('city').addEventListener('click',function(){var f=$('cityform');f.className=f.className?'':'on';if(f.className)$('cityin').focus()});
+$('cityform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var q=$('cityin').value.trim();if(!q)return;
+  $('cityform').className='';
+  var fallback=function(){place={name:q,lat:place.lat,lon:place.lon};store('place',place);showWx(sampleWx(),true)};
+  if(!window.fetch){fallback();return}
+  fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=fr&name='+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(g){
+    if(!g.results||!g.results.length){$('wxnote').textContent='Ville introuvable : '+q;return}
+    var r=g.results[0];place={name:r.name,lat:r.latitude,lon:r.longitude};store('place',place);loadWx();
+  }).catch(fallback);
+  $('cityin').value='';
+});
+
+/* ----- Tâches ----- */
+var tasks=store('tasks')||[
+  {t:'Finir l\'intro du mémoire',n:'Mémoire robots',d:false},
+  {t:'Vérifier le programme Nimbus',n:'Irrigation',d:false},
+  {t:'Réviser fiche dollar spot',n:'Révisions',d:true},
+  {t:'Courses de la semaine',n:'',d:false}
+];
+function drawTasks(){
+  var h='';
+  for(var i=0;i<tasks.length;i++){
+    var k=tasks[i];
+    h+='<li class="'+(k.d?'done':'')+'"><button class="chk" data-i="'+i+'" aria-label="Cocher"></button><span class="txt">'+esc(k.t)+'</span>'+(k.n?'<span class="note">'+esc(k.n)+'</span>':'')+'</li>';
+  }
+  $('list').innerHTML=h;store('tasks',tasks);
+}
+drawTasks();
+$('list').addEventListener('click',function(e){
+  var i=e.target.getAttribute('data-i');if(i===null)return;
+  var k=tasks[+i];
+  if(k.d){tasks.splice(+i,1)}else{k.d=true}
+  drawTasks();
+});
+$('addform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=$('addin').value.trim();if(!v)return;
+  var m=v.match(/#(\S+)/),n=m?m[1].replace(/-/g,' '):'';
+  tasks.unshift({t:v.replace(/#\S+/,'').trim(),n:n,d:false});
+  $('addin').value='';drawTasks();
+});
+
+/* ----- Compte à rebours (exemple) ----- */
+function drawCd(){
+  var t=new Date(),y=t.getFullYear(),today=new Date(y,t.getMonth(),t.getDate());
+  var ev=[
+    {t:'Noël',d:new Date(y,11,25)},
+    {t:'Retour au CFPPA',d:new Date(y+1,0,5)},
+    {t:'Rendu dossier bloc',d:new Date(y+1,0,23)},
+    {t:'Reprise saison greens',d:new Date(y+1,2,2)}
+  ].filter(function(e){return e.d>=today}).sort(function(a,b){return a.d-b.d});
+  if(!ev.length)return;
+  var diff=Math.round((ev[0].d-today)/864e5);
+  $('cdnum').textContent=diff===0?'Auj.':'J-'+diff;
+  $('cdunit').textContent=diff===0?'':(diff>1?'jours':'jour');
+  $('cdtitle').textContent=ev[0].t;
+  $('cddate').textContent=JOURS[ev[0].d.getDay()]+' '+ev[0].d.getDate()+' '+MOIS[ev[0].d.getMonth()];
+  var h='';
+  for(var i=1;i<ev.length&&i<4;i++)h+='<div>'+esc(ev[i].t)+'<span>J-'+Math.round((ev[i].d-today)/864e5)+'</span></div>';
+  $('next').innerHTML=h;
+}
+drawCd();setInterval(drawCd,3600000);
+
+/* ----- Agenda semaine (exemple) ----- */
+function drawWeek(){
+  var t=new Date(),dow=t.getDay()||7;
+  var mon=new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow+1);
+  var sample=[
+    [{h:'7:30',t:'PIGC · tontes greens',c:'w'},{h:'14:00',t:'Réunion équipe',c:'w'}],
+    [{h:'7:30',t:'PIGC · arrosage',c:'w'}],
+    [{h:'9:00',t:'Cours CFPPA',c:''},{h:'18:30',t:'Sport',c:'p'}],
+    [{h:'9:00',t:'Cours CFPPA',c:''}],
+    [{h:'7:30',t:'PIGC',c:'w'},{h:'20:00',t:'Dîner potes',c:'p'}],
+    [{h:'10:00',t:'Golf · 18 trous',c:'p'}],
+    []
+  ];
+  var h='';
+  for(var i=0;i<7;i++){
+    var d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i);
+    var isToday=d.toDateString()===t.toDateString();
+    h+='<div class="col'+(isToday?' today':'')+'"><h3>'+JOURS[d.getDay()].slice(0,3)+'.<b>'+d.getDate()+'</b></h3>';
+    for(var j=0;j<sample[i].length;j++){var e=sample[i][j];h+='<div class="ev '+e.c+'"><small>'+e.h+'</small>'+esc(e.t)+'</div>'}
+    h+='</div>';
+  }
+  $('cols').innerHTML=h;
+  var end=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6);
+  $('agtitle').textContent='Semaine '+weekNum(t)+' · du '+mon.getDate()+' au '+end.getDate()+' '+MOIS[end.getMonth()]+' · exemple';
+}
+drawWeek();setInterval(drawWeek,3600000);
+
+/* ----- Appareils (exemple) ----- */
+var devices=[{n:'Enceinte Bluetooth',on:true,s:'Allumée · connectée'},{n:'Apple TV',on:false,s:'Éteinte'}];
+$('dev').innerHTML=devices.map(function(d){return '<div>'+esc(d.n)+'<span class="st'+(d.on?' on':'')+'">'+esc(d.s)+'</span></div>'}).join('');
+
+/* ----- Golf (exemple fictif) ----- */
+var lb=[['1','A. Martin','-14'],['2','J. Durand','-12'],['T3','L. Moreau','-11'],['T3','T. Lefèvre','-11'],['5','P. Garnier','-10']];
+$('lb').innerHTML=lb.map(function(r){return '<li><span>'+r[0]+'</span><em>'+esc(r[1])+'</em><b>'+r[2]+'</b></li>'}).join('');
+})();
+</script>
+</body>
+</html>
