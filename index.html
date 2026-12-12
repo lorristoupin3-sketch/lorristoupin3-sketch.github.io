@@ -61,15 +61,15 @@ img{display:block}
 <style>
 .wx{grid-column:2 / 4;display:flex;flex-direction:column}
 .wxhead{display:flex;align-items:center}
-.wxhead .big{width:80px;height:80px;flex:none;margin-right:14px}
-#temp{font-size:76px;font-weight:300;line-height:.9}
+.wxhead .big{width:62px;height:62px;flex:none;margin-right:14px}
+#temp{font-size:62px;font-weight:300;line-height:.9}
 #desc{font-size:18px;font-weight:500}
 #city{background:none;border:0;color:var(--sky);font-weight:600;font-size:14px;padding:2px 0}
 .wxstats{margin-left:auto;text-align:right}
 .wxstats div{font-size:14px;color:var(--mute);line-height:1.55}
 .wxstats b{color:var(--ink);font-weight:500;font-family:"Barlow Condensed";font-size:19px;margin-left:6px}
 #hint{margin-top:6px;font-size:15px;color:var(--sun);font-weight:500;min-height:20px}
-#curve{flex:1;min-height:80px;position:relative}
+#curve{flex:1;min-height:100px;position:relative}
 #curve svg{position:absolute;top:0;left:0;width:100%;height:100%}
 #days{display:flex;border-top:1px solid var(--line);padding-top:8px}
 .dd{flex:1;text-align:center;font-size:13px;color:var(--mute);font-weight:500}
@@ -116,9 +116,9 @@ img{display:block}
 #gCredit{position:absolute;top:16px;right:16px;font-size:10px;color:rgba(255,255,255,.6)}
 </style>
 <section class="card gotd">
-  <img id="gImg" alt="">
+  <img id="gImgA" alt=""><img id="gImgB" alt="">
   <div class="shade"></div>
-  <div class="gchip">Golf du jour</div>
+  <div class="gchip">Golf du moment</div>
   <div id="gCredit">Photo Wikimedia Commons</div>
   <div class="ginfo">
     <div class="gtxt"><div id="gName">Chargement…</div><div id="gWhere"></div></div>
@@ -248,7 +248,7 @@ img{display:block}
 <script src="config.js"></script>
 <script>
 (function(){
-var V='v4';
+var V='v5';
 var JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 var PAYS={'USA':'États-Unis','United States':'États-Unis','Mauritius':'Maurice','South Africa':'Afrique du Sud','Australia':'Australie','United Arab Emirates':'Émirats arabes unis','UAE':'Émirats arabes unis','England':'Angleterre','Scotland':'Écosse','Wales':'Pays de Galles','Ireland':'Irlande','Northern Ireland':'Irlande du Nord','Spain':'Espagne','France':'France','Germany':'Allemagne','Italy':'Italie','Netherlands':'Pays-Bas','Belgium':'Belgique','Denmark':'Danemark','Sweden':'Suède','Japan':'Japon','China':'Chine','South Korea':'Corée du Sud','India':'Inde','Qatar':'Qatar','Saudi Arabia':'Arabie saoudite','Kenya':'Kenya','Mexico':'Mexique','Canada':'Canada','Bahamas':'Bahamas','Puerto Rico':'Porto Rico','Bermuda':'Bermudes','Portugal':'Portugal','Austria':'Autriche','Czech Republic':'Tchéquie','Switzerland':'Suisse','New Zealand':'Nouvelle-Zélande','Singapore':'Singapour','Hong Kong':'Hong Kong','Oman':'Oman','Bahrain':'Bahreïn'};
@@ -342,7 +342,7 @@ function showWx(w){
   for(i=0;i<w.hourly.time.length;i++){var ht=new Date(w.hourly.time[i]+':00');if(ht<now||ht-now>12*3600000)continue;if(w.hourly.precipitation_probability[i]>=50){hint='Pluie probable vers '+ht.getHours()+' h';break}}
   if(!hint){var gust=Math.max.apply(null,w.hourly.wind_gusts_10m.slice(0,24));hint=gust>=50?'Rafales jusqu\'à '+Math.round(gust)+' km/h aujourd\'hui':(w.daily.temperature_2m_min[1]<=0?'Gel prévu demain matin ('+Math.round(w.daily.temperature_2m_min[1])+'°)':'Pas de pluie prévue dans les 12 h')}
   $('hint').textContent=hint;
-  drawCurve();
+  drawCurve();setTimeout(drawCurve,400);setTimeout(drawCurve,2000);
   /* 5 jours */
   var h='';
   for(i=1;i<6;i++){
@@ -356,7 +356,7 @@ function loadWx(){
   .then(showWx).catch(function(){$('desc').textContent='Météo indisponible'});
 }
 loadWx();setInterval(loadWx,15*60000);
-window.addEventListener('resize',drawCurve);
+window.addEventListener('resize',drawCurve);window.addEventListener('load',function(){setTimeout(drawCurve,300)});
 $('city').addEventListener('click',function(){var f=$('cityform');f.className=f.className?'':'on';if(f.className)$('cityin').focus()});
 $('cityform').addEventListener('submit',function(e){
   e.preventDefault();var q=$('cityin').value.trim();if(!q)return;$('cityform').className='';$('cityin').value='';
@@ -384,24 +384,30 @@ function golfList(){
     store('golfs',{t:Date.now(),list:list});return list;
   });
 }
+var gCur=0,gSlot=-1;
 function loadGolfDay(){
+  var slot=Math.floor(Date.now()/300000);
+  if(slot===gSlot)return;gSlot=slot;
   golfList().then(function(list){
-    var d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
-    var g=list[(day*97)%list.length];
-    var img=$('gImg');img.className='';
-    img.onload=function(){img.className='on'};
-    img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(g.f)+'?width=1400';
-    $('gName').textContent=g.n;
-    $('gWhere').textContent=[g.p&&g.p!==g.n?g.p:'',g.c].filter(Boolean).join(' · ');
+    var g=list[(slot*97)%list.length];
+    var imgs=[$('gImgA'),$('gImgB')],next=imgs[1-gCur];
+    next.onload=function(){
+      next.className='on';imgs[gCur].className='';gCur=1-gCur;
+      $('gName').textContent=g.n;
+      $('gWhere').textContent=[g.p&&g.p!==g.n?g.p:'',g.c].filter(Boolean).join(' · ');
+    };
+    next.onerror=function(){gSlot=-1};
+    next.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(g.f)+'?width=1400';
     return getJ('https://api.open-meteo.com/v1/forecast?latitude='+g.lat+'&longitude='+g.lon+'&current=temperature_2m,weather_code,is_day&timezone=auto').then(function(w){
       $('gTemp').textContent=Math.round(w.current.temperature_2m)+'°';
       $('gIcon').innerHTML=IC[wmo(w.current.weather_code,w.current.is_day===0)[0]];
-      var loc=new Date(Date.now()+w.utc_offset_seconds*1000);
-      $('gLocal').textContent='Il est '+pad(loc.getUTCHours())+':'+pad(loc.getUTCMinutes())+' là-bas';
+      gOff=w.utc_offset_seconds;gClock();
     });
-  }).catch(function(){$('gName').textContent='Golf du jour indisponible'});
+  }).catch(function(){gSlot=-1;$('gName').textContent='Golf du jour indisponible'});
 }
-loadGolfDay();setInterval(loadGolfDay,30*60000);
+var gOff=null;
+function gClock(){if(gOff===null)return;var loc=new Date(Date.now()+gOff*1000);$('gLocal').textContent='Il est '+pad(loc.getUTCHours())+':'+pad(loc.getUTCMinutes())+' là-bas'}
+loadGolfDay();setInterval(function(){loadGolfDay();gClock()},20000);
 
 /* ---------- Spotify ---------- */
 var SP_ID=window.SP_ID||'';
