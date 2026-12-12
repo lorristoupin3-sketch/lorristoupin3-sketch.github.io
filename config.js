@@ -1,6 +1,47 @@
 window.SP_ID='9cebe0d51a5048a1a5edb3a4c8501bf5';
-/* Retire les golfs sans nom (identifiant Wikidata brut) */
-(function(){
-  function clean(){try{var c=JSON.parse(localStorage.getItem('golfs'));if(c&&c.list){var n=c.list.filter(function(g){return !/^Q\d+$/.test(g.n)});if(n.length!==c.list.length){c.list=n;localStorage.setItem('golfs',JSON.stringify(c))}}}catch(e){}}
-  clean();setInterval(clean,3000);
-})();
+/* Golfs du moment : liste choisie de parcours célèbres (photos Wikimedia Commons) */
+window.GOLFS=[
+{"n": "Augusta National Golf Club", "p": "Augusta, Géorgie", "c": "États-Unis", "lat": 33.503, "lon": -82.02, "f": "Augusta National Golf Club, Augusta, Georgia (8342847473).jpg"},
+{"n": "Old Course de St Andrews", "p": "St Andrews", "c": "Écosse", "lat": 56.343, "lon": -2.803, "f": "The Old Course, St Andrews-Geograph-3632139-by-Neil-Theasby.jpg"},
+{"n": "Pebble Beach Golf Links", "p": "Pebble Beach, Californie", "c": "États-Unis", "lat": 36.568, "lon": -121.95, "f": "Pebble Beach Golf Links, hole 7.jpg"},
+{"n": "TPC Sawgrass", "p": "Ponte Vedra Beach, Floride", "c": "États-Unis", "lat": 30.198, "lon": -81.394, "f": "TPC Sawgrass 17.jpg"},
+{"n": "Cypress Point Club", "p": "Pebble Beach, Californie", "c": "États-Unis", "lat": 36.58, "lon": -121.966, "f": "Cypress Point, Pebble Beach.jpg"},
+{"n": "Royal County Down", "p": "Newcastle", "c": "Irlande du Nord", "lat": 54.218, "lon": -5.881, "f": "Royal County Down Golf -geograph-6057433-by-Eric-Jones.jpg"},
+{"n": "Royal Portrush", "p": "Portrush", "c": "Irlande du Nord", "lat": 55.2, "lon": -6.633, "f": "Royal Portrush 8th hole.png"},
+{"n": "Muirfield", "p": "Gullane", "c": "Écosse", "lat": 56.042, "lon": -2.825, "f": "Muirfield golf course seen from Gullane Hill -geograph-5989355-by-Richard-Webb.jpg"},
+{"n": "Carnoustie Golf Links", "p": "Carnoustie", "c": "Écosse", "lat": 56.497, "lon": -2.72, "f": "Carnoustie Championship Course.jpg"},
+{"n": "Turnberry", "p": "Turnberry", "c": "Écosse", "lat": 55.313, "lon": -4.834, "f": "Turnberry Golf Course - geograph.org.uk - 1606295.jpg"},
+{"n": "Royal Troon", "p": "Troon", "c": "Écosse", "lat": 55.531, "lon": -4.646, "f": "View from edge of Royal Troon golf course.jpg"},
+{"n": "Royal St George's", "p": "Sandwich", "c": "Angleterre", "lat": 51.276, "lon": 1.371, "f": "Royal St George's Golf Links - geograph.org.uk - 1517355.jpg"},
+{"n": "Royal Liverpool", "p": "Hoylake", "c": "Angleterre", "lat": 53.384, "lon": -3.183, "f": "Royal Liverpool Golf Course, Hoylake - geograph.org.uk - 280214.jpg"},
+{"n": "Royal Lytham & St Annes", "p": "Lytham St Annes", "c": "Angleterre", "lat": 53.749, "lon": -3.016, "f": "The Royal Lytham St Anne's Golf Course - geograph.org.uk - 3208239.jpg"},
+{"n": "Le Golf National", "p": "Guyancourt", "c": "France", "lat": 48.754, "lon": 2.075, "f": "Golf national 2011 06.jpg"},
+{"n": "Real Club Valderrama", "p": "Sotogrande", "c": "Espagne", "lat": 36.288, "lon": -5.304, "f": "Real Club Valderrama - 2008 (14).jpg"},
+{"n": "Oakmont Country Club", "p": "Oakmont, Pennsylvanie", "c": "États-Unis", "lat": 40.526, "lon": -79.827, "f": "OakmontCountryClub.jpg"},
+{"n": "Bethpage Black", "p": "Farmingdale, New York", "c": "États-Unis", "lat": 40.745, "lon": -73.455, "f": "Bethpage at the 2019 PGA Championship.jpg"},
+{"n": "Merion Golf Club", "p": "Ardmore, Pennsylvanie", "c": "États-Unis", "lat": 40.001, "lon": -75.312, "f": "Merion 1.jpg"},
+{"n": "Whistling Straits", "p": "Kohler, Wisconsin", "c": "États-Unis", "lat": 43.851, "lon": -87.733, "f": "WhistlingStraits11Fairway.JPG"},
+{"n": "Kiawah Island Ocean Course", "p": "Kiawah Island, Caroline du Sud", "c": "États-Unis", "lat": 32.594, "lon": -80.04, "f": "Kiawah Island South Carolina - The Ocean Course.jpg"},
+{"n": "Torrey Pines", "p": "La Jolla, Californie", "c": "États-Unis", "lat": 32.904, "lon": -117.245, "f": "Torrey Pines Golf Course - La Jolla, CA - panoramio.jpg"},
+{"n": "Riviera Country Club", "p": "Los Angeles, Californie", "c": "États-Unis", "lat": 34.049, "lon": -118.501, "f": "Riviera Country Club, Golf Course in Pacific Palisades, California (168828797).jpg"},
+{"n": "Bandon Dunes", "p": "Bandon, Oregon", "c": "États-Unis", "lat": 43.188, "lon": -124.391, "f": "Bandon Dunes - 4th hole.jpg"},
+{"n": "Kasumigaseki Country Club", "p": "Kawagoe", "c": "Japon", "lat": 35.88, "lon": 139.418, "f": "Kasumigaseki Country Club Aerial photograph.1989.jpg"},
+{"n": "Ballybunion", "p": "Ballybunion", "c": "Irlande", "lat": 52.511, "lon": -9.672, "f": "Ballybunion Golf Club - 10th hole.jpg"},
+{"n": "Lahinch Golf Club", "p": "Lahinch", "c": "Irlande", "lat": 52.938, "lon": -9.346, "f": "Lehinch - Links Golf Course green - geograph.org.uk - 1613644.jpg"},
+{"n": "Royal Dornoch", "p": "Dornoch", "c": "Écosse", "lat": 57.88, "lon": -4.025, "f": "Royal Dornoch Golf Course - geograph.org.uk - 3978912.jpg"},
+{"n": "Kingsbarns Golf Links", "p": "Kingsbarns", "c": "Écosse", "lat": 56.302, "lon": -2.665, "f": "Kingsbarns Golf Links 2nd hole and coastline.jpg"},
+{"n": "The Belfry", "p": "Wishaw", "c": "Angleterre", "lat": 52.556, "lon": -1.729, "f": "The Brabazon - The Belfry - 2527110.jpg"},
+{"n": "Wentworth Club", "p": "Virginia Water", "c": "Angleterre", "lat": 51.399, "lon": -0.592, "f": "Wentworth Golf Course - geograph.org.uk - 1837963.jpg"},
+{"n": "Celtic Manor", "p": "Newport", "c": "Pays de Galles", "lat": 51.6, "lon": -2.938, "f": "The Twenty Ten Bridge, Celtic Manor Resort.jpg"},
+{"n": "Medinah Country Club", "p": "Medinah, Illinois", "c": "États-Unis", "lat": 41.962, "lon": -88.036, "f": "Medinah Country Club, Medinah, Illinois Hole 17.jpg"},
+{"n": "Hazeltine National", "p": "Chaska, Minnesota", "c": "États-Unis", "lat": 44.828, "lon": -93.608, "f": "15th Hole at Hazeltine National Golf Club.jpg"},
+{"n": "Golf olympique de Rio", "p": "Rio de Janeiro", "c": "Brésil", "lat": -23.0, "lon": -43.412, "f": "Campo Olímpico de Golfe.jpg"},
+{"n": "Gleneagles", "p": "Auchterarder", "c": "Écosse", "lat": 56.284, "lon": -3.748, "f": "Gleneagles Golf Course - geograph.org.uk - 5915069.jpg"},
+{"n": "Prestwick Golf Club", "p": "Prestwick", "c": "Écosse", "lat": 55.513, "lon": -4.613, "f": "Prestwick.18thhole.jpg"},
+{"n": "Golf-Club Crans-sur-Sierre", "p": "Crans-Montana", "c": "Suisse", "lat": 46.311, "lon": 7.471, "f": "Golf-Club Crans-sur-Sierre 7.jpg"},
+{"n": "Mid Ocean Club", "p": "Tucker's Town", "c": "Bermudes", "lat": 32.325, "lon": -64.712, "f": "Mid Ocean Club View.jpg"},
+{"n": "Chambers Bay", "p": "University Place, Washington", "c": "États-Unis", "lat": 47.2, "lon": -122.572, "f": "Chambers Bay Golf Course (17998597488).jpg"},
+{"n": "Leopard Creek", "p": "Malelane", "c": "Afrique du Sud", "lat": -25.42, "lon": 31.58, "f": "Leopard Creek.JPG"},
+{"n": "Emirates Golf Club", "p": "Dubaï", "c": "Émirats arabes unis", "lat": 25.087, "lon": 55.159, "f": "EGC2001.jpg"}
+];
+(function(){function set(){try{localStorage.setItem('golfs',JSON.stringify({t:Date.now(),list:window.GOLFS}))}catch(e){}}set();setInterval(set,3600000)})();
