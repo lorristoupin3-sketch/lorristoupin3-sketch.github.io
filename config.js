@@ -45,3 +45,22 @@ window.GOLFS=[
 {"n": "Emirates Golf Club", "p": "Dubaï", "c": "Émirats arabes unis", "lat": 25.087, "lon": 55.159, "f": "EGC2001.jpg"}
 ];
 (function(){function set(){try{localStorage.setItem('golfs',JSON.stringify({t:Date.now(),list:window.GOLFS}))}catch(e){}}set();setInterval(set,3600000)})();
+/* Golfs français célèbres (dont les plus privés) */
+window.GOLFS=window.GOLFS.concat([
+{"n": "Golf de Morfontaine", "p": "Mortefontaine, Oise", "c": "France", "lat": 49.124, "lon": 2.59, "f": "Golf de Mortefontaine.jpg"},
+{"n": "Golf de Saint-Cloud", "p": "Garches", "c": "France", "lat": 48.858, "lon": 2.183, "f": "Hippodrome et terrain de golf de St Cloud - panoramio.jpg"},
+{"n": "Golf de Saint-Germain", "p": "Saint-Germain-en-Laye", "c": "France", "lat": 48.912, "lon": 2.067, "f": "Golf de Saint-Germain-en-Laye 03.jpg"},
+{"n": "Golf de Joyenval", "p": "Chambourcy", "c": "France", "lat": 48.947, "lon": 1.97, "f": "Golf de Joyenval 06.jpg"},
+{"n": "Golf de Fontainebleau", "p": "Fontainebleau", "c": "France", "lat": 48.394, "lon": 2.684, "f": "GolfdeFontainebleau.jpg"},
+{"n": "Golf du Touquet", "p": "Le Touquet-Paris-Plage", "c": "France", "lat": 50.502, "lon": 1.596, "f": "Le Touquet-Paris-Plage - Golf - 2.JPG"},
+{"n": "Golf d'Hardelot", "p": "Neufchâtel-Hardelot", "c": "France", "lat": 50.633, "lon": 1.598, "f": "Golf hardelot.jpg"},
+{"n": "Golf de Chiberta", "p": "Anglet", "c": "France", "lat": 43.505, "lon": -1.529, "f": "Golf de Chiberta Anglet.jpg"},
+{"n": "Golf de Biarritz Le Phare", "p": "Biarritz", "c": "France", "lat": 43.488, "lon": -1.555, "f": "Golf de Biarritz.JPG"},
+{"n": "Golf d'Étretat", "p": "Étretat", "c": "France", "lat": 49.705, "lon": 0.195, "f": "Etretat golf 1.jpg"},
+{"n": "Golf de Granville", "p": "Bréville-sur-Mer", "c": "France", "lat": 48.858, "lon": -1.585, "f": "Golfdegranvilletrou6.JPG"},
+{"n": "Golf de Seignosse", "p": "Seignosse, Landes", "c": "France", "lat": 43.7, "lon": -1.4, "f": "Le golf de Seignosse.jpg"},
+{"n": "Golf de Spérone", "p": "Bonifacio, Corse", "c": "France", "lat": 41.388, "lon": 9.168, "f": "Golf de Sperone, trou n° 16.jpg"},
+{"n": "Golf de Cannes-Mougins", "p": "Mougins", "c": "France", "lat": 43.59, "lon": 6.97, "f": "Golfcannesmougins.jpg"},
+{"n": "Dinard Golf", "p": "Saint-Briac-sur-Mer", "c": "France", "lat": 48.632, "lon": -2.14, "f": "Dinard-Golf-Cote-dEmeraude-Pointe-Garde-Guerin-Saint-Briac-sur-Mer-byRundvald.jpg"}
+]);
+try{localStorage.setItem('golfs',JSON.stringify({t:Date.now(),list:window.GOLFS}))}catch(e){}
