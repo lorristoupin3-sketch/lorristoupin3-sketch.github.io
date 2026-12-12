@@ -1,4 +1,5 @@
-window.SP_ID='9cebe0d51a5048a1a5edb3a4c8501bf5';
+/* Spotify retiré : la carte musique est masquée, la photo du golf prend toute la largeur */
+(function(){var s=document.createElement('style');s.textContent='.music{display:none!important}.gotd{grid-column:1 / 4!important}';document.head.appendChild(s)})();
 /* Golfs du moment : liste choisie de parcours célèbres (photos Wikimedia Commons) */
 window.GOLFS=[
 {"n": "Augusta National Golf Club", "p": "Augusta, Géorgie", "c": "États-Unis", "lat": 33.503, "lon": -82.02, "f": "Augusta National Golf Club, Augusta, Georgia (8342847473).jpg"},
