@@ -245,10 +245,10 @@ img{display:block}
 <button id="moon" aria-label="Mode nuit">☾</button>
 <div id="night"><div id="ntime">--:--</div><div id="nhint">Touche l'écran pour réveiller</div></div>
 
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
-var V='v5';
+var V='v6';
 var JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 var PAYS={'USA':'États-Unis','United States':'États-Unis','Mauritius':'Maurice','South Africa':'Afrique du Sud','Australia':'Australie','United Arab Emirates':'Émirats arabes unis','UAE':'Émirats arabes unis','England':'Angleterre','Scotland':'Écosse','Wales':'Pays de Galles','Ireland':'Irlande','Northern Ireland':'Irlande du Nord','Spain':'Espagne','France':'France','Germany':'Allemagne','Italy':'Italie','Netherlands':'Pays-Bas','Belgium':'Belgique','Denmark':'Danemark','Sweden':'Suède','Japan':'Japon','China':'Chine','South Korea':'Corée du Sud','India':'Inde','Qatar':'Qatar','Saudi Arabia':'Arabie saoudite','Kenya':'Kenya','Mexico':'Mexique','Canada':'Canada','Bahamas':'Bahamas','Puerto Rico':'Porto Rico','Bermuda':'Bermudes','Portugal':'Portugal','Austria':'Autriche','Czech Republic':'Tchéquie','Switzerland':'Suisse','New Zealand':'Nouvelle-Zélande','Singapore':'Singapour','Hong Kong':'Hong Kong','Oman':'Oman','Bahrain':'Bahreïn'};
